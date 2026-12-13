@@ -1,0 +1,9 @@
+{
+  "XXXX": {
+    "iata": "XXX",
+    "name": "Example International Airport",
+    "city": "Example City",
+    "country": "Ireland",
+    "region": "Europe"
+  }
+}

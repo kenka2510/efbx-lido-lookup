@@ -1,0 +1,306 @@
+{
+  "last_updated": "13/12/2026",
+  "count": 30,
+  "airports": [
+    {
+      "icao": "AYPY",
+      "iata": "POM",
+      "name": "Port Moresby Jacksons International Airport",
+      "city": "Port Moresby",
+      "country": "Papua New Guinea",
+      "region": "Oceania",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BGGH",
+      "iata": "GOH",
+      "name": "Nuuk International Airport",
+      "city": "Nuuk",
+      "country": "Greenland",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BGQO",
+      "iata": "JJU",
+      "name": "Qaqortoq Airport",
+      "city": "Qaqortoq",
+      "country": "Greenland",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BGSF",
+      "iata": "SFJ",
+      "name": "Kangerlussuaq International Airport",
+      "city": "Kangerlussuaq",
+      "country": "Greenland",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BGTL",
+      "iata": "THU",
+      "name": "Pituffik Space Base",
+      "city": "Pituffik",
+      "country": "Greenland",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BIAR",
+      "iata": "AEY",
+      "name": "Akureyri International Airport",
+      "city": "Akureyri",
+      "country": "Iceland",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BIEG",
+      "iata": "EGS",
+      "name": "Egilsstaðir Airport",
+      "city": "Egilsstaðir",
+      "country": "Iceland",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BIKF",
+      "iata": "KEF",
+      "name": "Keflavik International Airport",
+      "city": "Reykjavík",
+      "country": "Iceland",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BIRK",
+      "iata": "RKV",
+      "name": "Reykjavík Domestic Airport",
+      "city": "Reykjavík",
+      "country": "Iceland",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BIRL",
+      "iata": "MVA",
+      "name": "Mývatn Airport",
+      "city": "Myvatn",
+      "country": "Iceland",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "BKPR",
+      "iata": "PRN",
+      "name": "Priština Adem Jashari International Airport",
+      "city": "Prishtina",
+      "country": "Kosovo",
+      "region": "Europe",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYBG",
+      "iata": "YBG",
+      "name": "Saguenay-Bagotville Airport",
+      "city": "Saguenay",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYEU",
+      "iata": "YEU",
+      "name": "Eureka Airport",
+      "city": "Eureka",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYEV",
+      "iata": "YEV",
+      "name": "Inuvik Mike Zubko Airport",
+      "city": "Inuvik",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYFC",
+      "iata": "YFC",
+      "name": "Fredericton International Airport",
+      "city": "Fredericton",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYKA",
+      "iata": "YKA",
+      "name": "Kamloops John Moose Fulton Field Regional Airport",
+      "city": "Kamloops",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYLW",
+      "iata": "YLW",
+      "name": "Kelowna International Airport",
+      "city": "Kelowna",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYQB",
+      "iata": "YQB",
+      "name": "Quebec Jean Lesage International Airport",
+      "city": "Quebec",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYQT",
+      "iata": "YQT",
+      "name": "Thunder Bay International Airport",
+      "city": "Thunder Bay",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "EDDF",
+      "iata": "FRA",
+      "name": "Frankfurt Main Airport",
+      "city": "Frankfurt am Main",
+      "country": "Germany",
+      "region": "Europe",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "EGLL",
+      "iata": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "EHAM",
+      "iata": "AMS",
+      "name": "Amsterdam Airport Schiphol",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "region": "Europe",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "KATL",
+      "iata": "ATL",
+      "name": "Hartsfield Jackson Atlanta International Airport",
+      "city": "Atlanta",
+      "country": "United States",
+      "region": "North America",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "KJFK",
+      "iata": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "city": "New York",
+      "country": "United States",
+      "region": "North America",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "KLAX",
+      "iata": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
+      "country": "United States",
+      "region": "North America",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "LFPG",
+      "iata": "CDG",
+      "name": "Charles de Gaulle International Airport",
+      "city": "Paris",
+      "country": "France",
+      "region": "Europe",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "OMDB",
+      "iata": "DXB",
+      "name": "Dubai International Airport",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "region": "Asia",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "RJTT",
+      "iata": "HND",
+      "name": "Tokyo Haneda International Airport",
+      "city": "Tokyo",
+      "country": "Japan",
+      "region": "Asia",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "WSSS",
+      "iata": "SIN",
+      "name": "Singapore Changi Airport",
+      "city": "Singapore",
+      "country": "Singapore",
+      "region": "Asia",
+      "trial": true,
+      "access": "Free Trial"
+    },
+    {
+      "icao": "YSSY",
+      "iata": "SYD",
+      "name": "Sydney Kingsford Smith International Airport",
+      "city": "Sydney",
+      "country": "Australia",
+      "region": "Oceania",
+      "trial": true,
+      "access": "Free Trial"
+    }
+  ]
+}
