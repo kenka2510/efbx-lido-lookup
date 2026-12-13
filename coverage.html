@@ -9,15 +9,15 @@
       --bg: #04070d;
       --bg-soft: rgba(14, 20, 31, 0.72);
       --bg-card: rgba(10, 16, 27, 0.84);
-      --line: rgba(88, 255, 232, 0.3);
-      --line-strong: rgba(88, 255, 232, 0.78);
+      --line: rgba(185, 193, 207, 0.22);
+      --line-strong: rgba(185, 193, 207, 0.55);
       --text: #f3f6fb;
       --muted: #b9c1cf;
       --teal: #39ead7;
       --teal-2: #82fff0;
       --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-      --radius-lg: 24px;
-      --radius-md: 18px;
+      --radius-lg: 15px;
+      --radius-md: 10px;
       --trial-bg: rgba(57, 234, 215, 0.14);
       --sub-bg: rgba(185, 193, 207, 0.12);
     }
@@ -34,15 +34,20 @@
       background-attachment: fixed;
     }
 
-    body {
+   body {
       margin: 0;
       height: 100vh;
       height: 100dvh;
       padding: 2.5rem 1.25rem;
       font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
       color: var(--text);
       background: transparent;
       overflow: hidden;
+    }
+
+    input, button {
+      font-weight: inherit;
     }
 
     .container {
@@ -64,13 +69,13 @@
       align-items: center;
     }
 
-    input, select, .toggle-btn {
+    input, .dropdown-btn, .toggle-btn {
       height: 44px;
       padding: 0 1rem;
       line-height: 1;
       background: var(--bg-soft);
       color: var(--text);
-      border: 1px solid var(--line);
+      border: 1px solid transparent;
       border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 0.95rem;
@@ -80,13 +85,15 @@
 
     input { flex: 1; min-width: 240px; }
     input::placeholder { color: var(--muted); }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--line-strong);
-      box-shadow: 0 0 0 3px rgba(57, 234, 215, 0.15);
-    }
+    input:focus, button:focus { outline: none; }
 
-    select option { background: #0a101b; color: var(--text); }
+    .dropdown-btn:hover,
+    .toggle-btn:hover,
+    .toggle-btn[aria-pressed="true"],
+    .reset-btn:hover:not(:disabled),
+    .load-more-btn:hover {
+      background-image: linear-gradient(rgba(185, 193, 207, 0.05), rgba(185, 193, 207, 0.05));
+    }
 
     .toggle-btn {
       cursor: pointer;
@@ -96,10 +103,116 @@
       user-select: none;
     }
 
-    .toggle-btn.active {
-      background: var(--trial-bg);
-      border-color: var(--teal);
-      color: var(--teal-2);
+    .dropdown {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .dropdown-btn {
+      width: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .dropdown-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dropdown-caret {
+      color: var(--muted);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+
+    .dropdown.open .dropdown-caret {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 100%;
+      width: max-content;
+      max-width: min(320px, 85vw);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 50;
+      background: rgba(10, 16, 27, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(185, 193, 207, 0.28) transparent;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .dropdown-menu::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 8px 0;
+    }
+
+    .dropdown-menu::-webkit-scrollbar-thumb {
+      background: rgba(185, 193, 207, 0.24);
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+
+    .dropdown-menu::-webkit-scrollbar-thumb:hover {
+      background: rgba(185, 193, 207, 0.45);
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+
+    .dropdown-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(185, 193, 207, 0.14);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-option:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-option:hover {
+      background: rgba(185, 193, 207, 0.05);
+      color: var(--text);
+    }
+
+    .dropdown-option.selected {
+      background: rgba(185, 193, 207, 0.09);
+      color: var(--text);
     }
 
     .reset-btn {
@@ -109,7 +222,7 @@
       line-height: 1;
       background: transparent;
       color: var(--muted);
-      border: 1px solid rgba(185, 193, 207, 0.35);
+      border: 1px solid transparent;
       border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 0.9rem;
@@ -121,7 +234,6 @@
 
     .reset-btn:hover:not(:disabled) {
       color: var(--text);
-      border-color: var(--line-strong);
       background: var(--bg-soft);
     }
 
@@ -133,7 +245,7 @@
     @media (max-width: 1079px) {
       .container { width: 100%; min-width: 0; }
       input { flex: 1 1 100%; min-width: 0; }
-      select, .toggle-btn, .reset-btn { flex: 1 1 auto; justify-content: center; }
+      .dropdown, .toggle-btn, .reset-btn { flex: 1 1 auto; justify-content: center; }
     }
 
     .meta-bar {
@@ -171,19 +283,21 @@
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
     }
-.table-head {
+
+    .table-head {
       flex-shrink: 0;
       overflow: hidden;
       background: #0a101b;
-      border-bottom: 1px solid rgba(88, 255, 232, 0.14);
+      border-bottom: 1px solid rgba(185, 193, 207, 0.14);
     }
+
     .table-scroll {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       overflow-x: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(88, 255, 232, 0.28) transparent;
+      scrollbar-color: rgba(185, 193, 207, 0.28) transparent;
     }
 
     .table-scroll::-webkit-scrollbar {
@@ -197,14 +311,14 @@
     }
 
     .table-scroll::-webkit-scrollbar-thumb {
-      background: rgba(88, 255, 232, 0.24);
+      background: rgba(185, 193, 207, 0.24);
       border-radius: 999px;
       border: 3px solid transparent;
       background-clip: content-box;
     }
 
     .table-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(88, 255, 232, 0.45);
+      background: rgba(185, 193, 207, 0.45);
       border: 3px solid transparent;
       background-clip: content-box;
     }
@@ -220,16 +334,17 @@
       border-collapse: separate;
       border-spacing: 0;
     }
+
     th, td {
       text-align: left;
       padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid rgba(88, 255, 232, 0.14);
+      border-bottom: 1px solid rgba(185, 193, 207, 0.14);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-td:last-child {
+    td:last-child {
       overflow: visible;
       text-overflow: clip;
     }
@@ -258,19 +373,18 @@ td:last-child {
       display: inline-block;
       width: 0.9em;
       margin-left: 0.35em;
-      color: var(--teal);
+      color: var(--muted);
     }
 
     th[data-dir="asc"]::after { content: "▼"; }
     th[data-dir="desc"]::after { content: "▲"; }
 
     td.empty { border-bottom: none; }
-    tbody tr:hover { background: rgba(57, 234, 215, 0.04); }
+    tbody tr:hover { background: rgba(185, 193, 207, 0.05); }
 
-    .icao {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    tbody td:not(:last-child):not(.empty) {
       font-weight: 700;
-      color: var(--teal);
+      color: var(--muted);
       font-size: 0.98rem;
     }
 
@@ -282,11 +396,12 @@ td:last-child {
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-trial {
+
+.badge-trial {
       background: var(--trial-bg);
       color: var(--teal-2);
-      border: 1px solid rgba(57, 234, 215, 0.35);
     }
+
     .badge-sub {
       background: var(--sub-bg);
       color: var(--muted);
@@ -299,6 +414,7 @@ td:last-child {
       line-height: 1.55;
       white-space: normal;
     }
+
     .empty strong { color: var(--text); display: block; margin-bottom: 0.35rem; }
 
     table.is-empty {
@@ -315,12 +431,12 @@ td:last-child {
       text-align: center;
       padding: 0.85rem 1rem;
       background: #0a101b;
-      border-top: 1px solid rgba(88, 255, 232, 0.18);
+      border-top: 1px solid rgba(185, 193, 207, 0.18);
     }
 
     .load-more-btn {
       background: var(--bg-soft);
-      color: var(--teal-2);
+      color: var(--text);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 0.6rem 1.4rem;
@@ -332,8 +448,8 @@ td:last-child {
     }
 
     .load-more-btn:hover {
-      background: var(--trial-bg);
-      border-color: var(--teal);
+      background: rgba(185, 193, 207, 0.12);
+      border-color: var(--line-strong);
     }
   </style>
 </head>
@@ -347,12 +463,23 @@ td:last-child {
       <button id="resetBtn" class="reset-btn" type="button" title="Clear all filters (Esc)" disabled>
         Reset
       </button>
-      <select id="regionFilter">
-        <option value="">All Regions</option>
-      </select>
-      <select id="countryFilter">
-        <option value="">All Countries</option>
-      </select>
+
+      <div class="dropdown" id="regionDropdown">
+        <button class="dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dropdown-label">All Regions</span>
+          <span class="dropdown-caret" aria-hidden="true">▼</span>
+        </button>
+        <div class="dropdown-menu" role="listbox"></div>
+      </div>
+
+      <div class="dropdown" id="countryDropdown">
+        <button class="dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dropdown-label">All Countries</span>
+          <span class="dropdown-caret" aria-hidden="true">▼</span>
+        </button>
+        <div class="dropdown-menu" role="listbox"></div>
+      </div>
+
       <button id="trialToggle" class="toggle-btn" type="button" aria-pressed="false">
         Free Trial Only
       </button>
@@ -409,6 +536,8 @@ td:last-child {
 
   <script>
     let airports = [];
+    let selectedRegion = "";
+    let selectedCountry = "";
     let trialOnly = false;
     let sortKey = "icao";
     let sortDir = "asc";
@@ -418,14 +547,11 @@ td:last-child {
 
     const routeWarning = document.getElementById("routeWarning");
     const searchInput = document.getElementById("search");
-    const regionSelect = document.getElementById("regionFilter");
-    const countrySelect = document.getElementById("countryFilter");
     const trialToggle = document.getElementById("trialToggle");
     const resetBtn = document.getElementById("resetBtn");
     const resultsBody = document.getElementById("results");
     const statsEl = document.getElementById("stats");
     const updatedEl = document.getElementById("updated");
-    const container = document.querySelector(".container");
     const tableHead = document.querySelector(".table-head");
     const tableScroll = document.querySelector(".table-scroll");
     const table = document.querySelector(".table-scroll table");
@@ -433,51 +559,110 @@ td:last-child {
     const loadMoreWrap = document.getElementById("loadMoreWrap");
     const loadMoreBtn = document.getElementById("loadMoreBtn");
 
-    function populateCountries(selectedRegion) {
-      const previousCountry = countrySelect.value;
+    const regionDropdown = document.getElementById("regionDropdown");
+    const countryDropdown = document.getElementById("countryDropdown");
+    const allDropdowns = [regionDropdown, countryDropdown];
+
+    function closeAllDropdowns(except = null) {
+      allDropdowns.forEach(dd => {
+        if (dd !== except) {
+          dd.classList.remove("open");
+          dd.querySelector(".dropdown-btn").setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function renderDropdownMenu(dropdownEl, options, currentValue, onSelect) {
+      const labelEl = dropdownEl.querySelector(".dropdown-label");
+      const menuEl = dropdownEl.querySelector(".dropdown-menu");
+
+      const activeOpt = options.find(o => o.value === currentValue) || options[0];
+      labelEl.textContent = activeOpt.label;
+
+      menuEl.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dropdown-option" + (opt.value === currentValue ? " selected" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(opt.value === currentValue));
+        btn.textContent = opt.label;
+        btn.addEventListener("click", () => {
+          closeAllDropdowns();
+          onSelect(opt.value);
+        });
+        menuEl.appendChild(btn);
+      });
+    }
+
+    function populateRegions() {
+      const regions = [...new Set(airports.map(a => a.region))].sort();
+      const options = [
+        { value: "", label: "All Regions" },
+        ...regions.map(r => ({ value: r, label: r }))
+      ];
+      renderDropdownMenu(regionDropdown, options, selectedRegion, val => {
+        selectedRegion = val;
+        if (!selectedRegion) selectedCountry = "";
+        populateRegions();
+        populateCountries();
+        resetAndRender();
+      });
+    }
+
+    function populateCountries() {
       const source = selectedRegion
         ? airports.filter(a => a.region === selectedRegion)
         : airports;
 
       const countries = [...new Set(source.map(a => a.country))].sort();
+      if (selectedCountry && !countries.includes(selectedCountry)) {
+        selectedCountry = "";
+      }
 
-      countrySelect.innerHTML = '<option value="">All Countries</option>';
-      countries.forEach(country => {
-        const opt = document.createElement("option");
-        opt.value = country;
-        opt.textContent = country;
-        countrySelect.appendChild(opt);
+      const options = [
+        { value: "", label: "All Countries" },
+        ...countries.map(c => ({ value: c, label: c }))
+      ];
+      renderDropdownMenu(countryDropdown, options, selectedCountry, val => {
+        selectedCountry = val;
+        if (!selectedCountry && selectedRegion) {
+          selectedRegion = "";
+          populateRegions();
+        }
+        populateCountries();
+        resetAndRender();
       });
-
-      countrySelect.value = countries.includes(previousCountry) ? previousCountry : "";
     }
 
     function applyUrlParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.has("q")) searchInput.value = params.get("q");
-      if (params.has("region")) regionSelect.value = params.get("region");
 
-      populateCountries(regionSelect.value);
+      const regions = [...new Set(airports.map(a => a.region))];
+      if (params.has("region") && regions.includes(params.get("region"))) {
+        selectedRegion = params.get("region");
+      }
 
       if (params.has("country")) {
-        const requestedCountry = params.get("country");
-        const exists = Array.from(countrySelect.options).some(o => o.value === requestedCountry);
-        if (exists) countrySelect.value = requestedCountry;
+        selectedCountry = params.get("country");
       }
 
       if (params.get("trial") === "1") {
         trialOnly = true;
-        trialToggle.classList.add("active");
         trialToggle.setAttribute("aria-pressed", "true");
       }
+
+      populateRegions();
+      populateCountries();
     }
 
     function syncUrlParams() {
       const params = new URLSearchParams();
       const q = searchInput.value.trim();
       if (q) params.set("q", q);
-      if (regionSelect.value) params.set("region", regionSelect.value);
-      if (countrySelect.value) params.set("country", countrySelect.value);
+      if (selectedRegion) params.set("region", selectedRegion);
+      if (selectedCountry) params.set("country", selectedCountry);
       if (trialOnly) params.set("trial", "1");
 
       const queryStr = params.toString();
@@ -488,8 +673,8 @@ td:last-child {
     function lockLayout() {
       if (window.innerWidth < 1080) return;
 
-      regionSelect.style.width = `${regionSelect.offsetWidth}px`;
-      countrySelect.style.width = `${countrySelect.offsetWidth}px`;
+      regionDropdown.style.width = `${Math.max(regionDropdown.offsetWidth, 165)}px`;
+      countryDropdown.style.width = `${Math.max(countryDropdown.offsetWidth, 185)}px`;
     }
 
     const LATIN_FOLD_MAP = {
@@ -528,9 +713,24 @@ td:last-child {
         }
       });
     }
-tableScroll.addEventListener("scroll", () => {
-  tableHead.scrollLeft = tableScroll.scrollLeft;
-});
+
+    allDropdowns.forEach(dd => {
+      const btn = dd.querySelector(".dropdown-btn");
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const isOpen = dd.classList.contains("open");
+        closeAllDropdowns(dd);
+        dd.classList.toggle("open", !isOpen);
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      });
+    });
+
+    document.addEventListener("click", () => closeAllDropdowns());
+
+    tableScroll.addEventListener("scroll", () => {
+      tableHead.scrollLeft = tableScroll.scrollLeft;
+    });
+
     async function init() {
       try {
         const response = await fetch("airports.json", { cache: "no-cache" });
@@ -542,19 +742,12 @@ tableScroll.addEventListener("scroll", () => {
           updatedEl.textContent = `Coverage list updated: ${data.last_updated}`;
         }
 
-        const regions = [...new Set(airports.map(a => a.region))].sort();
-        regions.forEach(region => {
-          const opt = document.createElement("option");
-          opt.value = region;
-          opt.textContent = region;
-          regionSelect.appendChild(opt);
-        });
-
         applyUrlParams();
         render();
         await document.fonts.ready;
         lockLayout();
       } catch (err) {
+        table.classList.add("is-empty");
         statsEl.textContent = "Unable to load airport list.";
         resultsBody.innerHTML = `
           <tr>
@@ -573,8 +766,6 @@ tableScroll.addEventListener("scroll", () => {
 
       const rawQuery = searchInput.value.trim();
       const query = normalizeText(rawQuery);
-      const selectedRegion = regionSelect.value;
-      const selectedCountry = countrySelect.value;
 
       // Detect multi-airport route input (e.g. "EGLL KJFK" or mid-typing "EGLL K")
       const tokens = rawQuery.split(/[\s,\-]+/).filter(Boolean);
@@ -698,20 +889,20 @@ tableScroll.addEventListener("scroll", () => {
     function hasActiveFilters() {
       return Boolean(
         searchInput.value.trim() ||
-        regionSelect.value ||
-        countrySelect.value ||
+        selectedRegion ||
+        selectedCountry ||
         trialOnly
       );
     }
 
     function resetAllFilters() {
       searchInput.value = "";
-      regionSelect.value = "";
-      countrySelect.value = "";
+      selectedRegion = "";
+      selectedCountry = "";
       trialOnly = false;
-      trialToggle.classList.remove("active");
       trialToggle.setAttribute("aria-pressed", "false");
-      populateCountries("");
+      populateRegions();
+      populateCountries();
       resetAndRender();
     }
 
@@ -736,7 +927,6 @@ tableScroll.addEventListener("scroll", () => {
 
     trialToggle.addEventListener("click", () => {
       trialOnly = !trialOnly;
-      trialToggle.classList.toggle("active", trialOnly);
       trialToggle.setAttribute("aria-pressed", String(trialOnly));
       resetAndRender();
     });
@@ -747,26 +937,16 @@ tableScroll.addEventListener("scroll", () => {
     });
 
     searchInput.addEventListener("input", resetAndRender);
-
-    regionSelect.addEventListener("change", () => {
-      if (!regionSelect.value) countrySelect.value = "";
-      populateCountries(regionSelect.value);
-      resetAndRender();
-    });
-
-    countrySelect.addEventListener("change", () => {
-      if (!countrySelect.value && regionSelect.value) {
-        regionSelect.value = "";
-        populateCountries("");
-      }
-      resetAndRender();
-    });
-
     resetBtn.addEventListener("click", resetAllFilters);
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && hasActiveFilters()) {
-        resetAllFilters();
+      if (e.key === "Escape") {
+        const openMenu = allDropdowns.some(dd => dd.classList.contains("open"));
+        if (openMenu) {
+          closeAllDropdowns();
+        } else if (hasActiveFilters()) {
+          resetAllFilters();
+        }
       }
     });
 

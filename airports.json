@@ -1,6 +1,6 @@
 {
   "last_updated": "13/12/2026",
-  "count": 30,
+  "count": 31,
   "airports": [
     {
       "icao": "AYPY",
@@ -187,6 +187,16 @@
       "iata": "YQT",
       "name": "Thunder Bay International Airport",
       "city": "Thunder Bay",
+      "country": "Canada",
+      "region": "North America",
+      "trial": false,
+      "access": "LIDO Subscription"
+    },
+    {
+      "icao": "CYXC",
+      "iata": "YXC",
+      "name": "Cranbrook/Canadian Rockies International Airport",
+      "city": "Cranbrook",
       "country": "Canada",
       "region": "North America",
       "trial": false,
