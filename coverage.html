@@ -451,6 +451,68 @@
       background: rgba(185, 193, 207, 0.12);
       border-color: var(--line-strong);
     }
+
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        min-height: 100dvh;
+        padding: 1.25rem 0.9rem;
+        overflow-y: auto;
+      }
+
+      .container {
+        height: auto;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+      }
+
+      .controls {
+        gap: 0.5rem;
+        margin-bottom: 0.85rem;
+      }
+
+      input, .dropdown-btn, .toggle-btn, .reset-btn {
+        height: 40px;
+        font-size: 0.9rem;
+        padding: 0 0.85rem;
+      }
+
+      .dropdown-menu {
+        max-width: calc(100vw - 1.8rem);
+      }
+
+      .meta-bar {
+        font-size: 0.8rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .table-scroll {
+        max-height: 62dvh;
+      }
+
+      table {
+        min-width: 820px;
+      }
+
+      colgroup col:nth-child(3) {
+        width: 240px !important;
+      }
+
+      th, td {
+        padding: 0.65rem 0.75rem;
+      }
+
+      tbody td:not(:last-child):not(.empty) {
+        font-size: 0.88rem;
+      }
+    }
   </style>
 </head>
 <body>
