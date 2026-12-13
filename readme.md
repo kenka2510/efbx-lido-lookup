@@ -1,11 +1,17 @@
-# efbX LIDO Airport Coverage Lookup
+# EFBˣ LIDO Airport Coverage Lookup
 
-Static, zero-backend airport lookup tool for LIDO RouteManual coverage.
+A self-contained, zero-dependency static lookup tool for checking whether an airport is covered by the EFBˣ free trial or the LIDO RouteManual library. It requires no backend, build step, or external packages.
 
-## Deployment
-Upload `index.html` (rename to `coverage.html` if preferred) and `airports.json` to the same directory on your web server. No build step, database, or server-side configuration is required.
+## Repository Contents
 
-## Updating the Airport List
-1. Place the latest Lido export in this folder as `airports.xlsx` or `airports.csv` (must contain an `icao` column).
-2. Run `py convert.py` (requires `pandas` and `openpyxl`).
-3. Upload the regenerated `airports.json` to the server.
+* **`coverage.html`** – Single-file frontend (HTML, CSS, and JavaScript). Can be deployed as-is or split into separate `.css` and `.js` files to fit an existing site structure.
+* **`airports.json`** – Pre-built airport coverage dataset consumed by `coverage.html`.
+* **`convert.py`** – Python 3 script that builds and validates `airports.json` from OurAirports source data, applies manual overrides, and injects free-trial flags.
+* **`overrides.json`** *(optional)* – Manual corrections for airport names, cities, countries, or regions that take precedence during conversion.
+
+## Local Preview
+
+Because `coverage.html` loads `airports.json` via `fetch()`, serve the folder over HTTP rather than opening the HTML file directly from disk:
+
+```bash
+python -m http.server 8000

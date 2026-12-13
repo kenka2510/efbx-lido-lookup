@@ -25,7 +25,6 @@
     * { box-sizing: border-box; }
 
     html {
-      scrollbar-gutter: stable both-edges;
       color-scheme: dark;
       min-height: 100%;
       background:
@@ -37,19 +36,21 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
       padding: 2.5rem 1.25rem;
       font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       background: transparent;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     .container {
-      width: fit-content;
-      min-width: min(1040px, 100%);
-      max-width: 100%;
+      width: min(1240px, 100%);
+      height: 100%;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
     }
 
     h1 { margin: 0 0 0.45rem; font-size: 1.85rem; letter-spacing: -0.02em; }
@@ -158,15 +159,67 @@
     }
 
     .table-wrap {
-      overflow-x: auto;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      container-type: inline-size;
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
     }
+.table-head {
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #0a101b;
+      border-bottom: 1px solid rgba(88, 255, 232, 0.14);
+    }
+    .table-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(88, 255, 232, 0.28) transparent;
+    }
 
-    table { width: 100%; border-collapse: collapse; }
+    .table-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 8px 0;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: rgba(88, 255, 232, 0.24);
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(88, 255, 232, 0.45);
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+
+    .table-scroll::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
     th, td {
       text-align: left;
       padding: 0.85rem 1.1rem;
@@ -176,7 +229,14 @@
       text-overflow: ellipsis;
     }
 
+td:last-child {
+      overflow: visible;
+      text-overflow: clip;
+    }
+
     th {
+      background: #0a101b;
+      border-bottom: none;
       font-size: 0.76rem;
       text-transform: uppercase;
       color: var(--muted);
@@ -204,7 +264,7 @@
     th[data-dir="asc"]::after { content: "▼"; }
     th[data-dir="desc"]::after { content: "▲"; }
 
-    tr:last-child td { border-bottom: none; }
+    td.empty { border-bottom: none; }
     tbody tr:hover { background: rgba(57, 234, 215, 0.04); }
 
     .icao {
@@ -241,11 +301,21 @@
     }
     .empty strong { color: var(--text); display: block; margin-bottom: 0.35rem; }
 
+    table.is-empty {
+      height: 100%;
+    }
+
+    table.is-empty td.empty {
+      vertical-align: middle;
+    }
+
     .load-more-wrap {
       display: none;
+      flex-shrink: 0;
       text-align: center;
-      padding: 1rem;
-      border-top: 1px solid rgba(88, 255, 232, 0.14);
+      padding: 0.85rem 1rem;
+      background: #0a101b;
+      border-top: 1px solid rgba(88, 255, 232, 0.18);
     }
 
     .load-more-btn {
@@ -253,7 +323,7 @@
       color: var(--teal-2);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 0.65rem 1.4rem;
+      padding: 0.6rem 1.4rem;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
@@ -296,19 +366,41 @@
     <div id="routeWarning" class="route-warning"></div>
 
     <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="icao" data-dir="asc" style="width: 100px;">ICAO</th>
-            <th data-sort="iata" style="width: 90px;">IATA</th>
-            <th data-sort="name">Airport</th>
-            <th data-sort="city">City</th>
-            <th data-sort="country">Country</th>
-            <th data-sort="access" style="width: 165px;">Access</th>
-          </tr>
-        </thead>
-        <tbody id="results"></tbody>
-      </table>
+      <div class="table-head">
+        <table>
+          <colgroup>
+            <col style="width: 95px;">
+            <col style="width: 85px;">
+            <col style="width: calc(100cqw - 760px);">
+            <col style="width: 185px;">
+            <col style="width: 205px;">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th data-sort="icao" data-dir="asc">ICAO</th>
+              <th data-sort="iata">IATA</th>
+              <th data-sort="name">Airport</th>
+              <th data-sort="city">City</th>
+              <th data-sort="country">Country</th>
+              <th data-sort="access">Access</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <colgroup>
+            <col style="width: 95px;">
+            <col style="width: 85px;">
+            <col style="width: calc(100cqw - 760px);">
+            <col style="width: 185px;">
+            <col style="width: 205px;">
+            <col>
+          </colgroup>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
       <div id="loadMoreWrap" class="load-more-wrap">
         <button id="loadMoreBtn" class="load-more-btn" type="button">Load More</button>
       </div>
@@ -334,7 +426,9 @@
     const statsEl = document.getElementById("stats");
     const updatedEl = document.getElementById("updated");
     const container = document.querySelector(".container");
-    const table = document.querySelector("table");
+    const tableHead = document.querySelector(".table-head");
+    const tableScroll = document.querySelector(".table-scroll");
+    const table = document.querySelector(".table-scroll table");
     const sortableHeaders = document.querySelectorAll("th[data-sort]");
     const loadMoreWrap = document.getElementById("loadMoreWrap");
     const loadMoreBtn = document.getElementById("loadMoreBtn");
@@ -394,24 +488,28 @@
     function lockLayout() {
       if (window.innerWidth < 1080) return;
 
-      const headers = table.querySelectorAll("thead th");
-      const widths = Array.from(headers).map(th => th.offsetWidth);
-
-      headers.forEach((th, i) => {
-        th.style.width = `${widths[i]}px`;
-      });
-
-      container.style.width = `${container.offsetWidth}px`;
-      table.style.tableLayout = "fixed";
       regionSelect.style.width = `${regionSelect.offsetWidth}px`;
       countrySelect.style.width = `${countrySelect.offsetWidth}px`;
     }
 
+    const LATIN_FOLD_MAP = {
+      "ð": "d",
+      "đ": "d",
+      "þ": "th",
+      "ø": "o",
+      "æ": "ae",
+      "œ": "oe",
+      "ß": "ss",
+      "ł": "l",
+      "ı": "i"
+    };
+
     function normalizeText(str) {
       return (str || "")
+        .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
+        .replace(/[ðđþøæœßłı]/g, ch => LATIN_FOLD_MAP[ch]);
     }
 
     function compareAirports(a, b) {
@@ -430,7 +528,9 @@
         }
       });
     }
-
+tableScroll.addEventListener("scroll", () => {
+  tableHead.scrollLeft = tableScroll.scrollLeft;
+});
     async function init() {
       try {
         const response = await fetch("airports.json", { cache: "no-cache" });
@@ -478,23 +578,27 @@
 
       // Detect multi-airport route input (e.g. "EGLL KJFK" or mid-typing "EGLL K")
       const tokens = rawQuery.split(/[\s,\-]+/).filter(Boolean);
-      const isRouteQuery =
+      const looksLikeRoute =
         tokens.length >= 2 &&
         tokens.slice(0, -1).every(t => /^[a-z0-9]{4}$/i.test(t)) &&
         /^[a-z0-9]{1,4}$/i.test(tokens[tokens.length - 1]);
+
+      const icaoSet = new Set(airports.map(a => a.icao));
+      const upperTokens = tokens.map(t => t.toUpperCase());
+      const lastToken = upperTokens[upperTokens.length - 1] || "";
+      const hasPartial = lastToken.length < 4;
+      const completeCodes = looksLikeRoute
+        ? [...new Set(hasPartial ? upperTokens.slice(0, -1) : upperTokens)]
+        : [];
+
+      const isRouteQuery =
+        looksLikeRoute && completeCodes.some(code => icaoSet.has(code));
 
       let filtered = [];
       routeWarning.style.display = "none";
 
       if (isRouteQuery) {
-        const upperTokens = tokens.map(t => t.toUpperCase());
-        const lastToken = upperTokens[upperTokens.length - 1];
-        const hasPartial = lastToken.length < 4;
-
-        const completeCodes = [...new Set(hasPartial ? upperTokens.slice(0, -1) : upperTokens)];
         const partialCode = hasPartial ? lastToken : "";
-
-        const icaoSet = new Set(airports.map(a => a.icao));
         const missingCodes = completeCodes.filter(code => !icaoSet.has(code));
 
         if (missingCodes.length > 0) {
@@ -539,6 +643,7 @@
       }
 
       if (filtered.length === 0) {
+        table.classList.add("is-empty");
         statsEl.textContent = `Showing 0 of ${airports.length} airports`;
         loadMoreWrap.style.display = "none";
         resultsBody.innerHTML = `
@@ -552,8 +657,17 @@
         return;
       }
 
+      table.classList.remove("is-empty");
+
       const visible = filtered.slice(0, visibleLimit);
-      statsEl.textContent = `Showing ${visible.length} of ${filtered.length} matching airports`;
+      if (!hasActiveFilters()) {
+        statsEl.textContent =
+          visible.length === filtered.length
+            ? `Showing all ${filtered.length} airports`
+            : `Showing ${visible.length} of ${filtered.length} airports`;
+      } else {
+        statsEl.textContent = `Showing ${visible.length} of ${filtered.length} matching airports`;
+      }
 
       resultsBody.innerHTML = visible
         .map(a => `
