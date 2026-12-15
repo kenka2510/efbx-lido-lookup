@@ -425,31 +425,14 @@
       vertical-align: middle;
     }
 
-    .load-more-wrap {
-      display: none;
-      flex-shrink: 0;
-      text-align: center;
-      padding: 0.85rem 1rem;
-      background: #0a101b;
-      border-top: 1px solid rgba(185, 193, 207, 0.18);
-    }
-
-    .load-more-btn {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 0.6rem 1.4rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
+    tr.load-more-row {
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
 
-    .load-more-btn:hover {
-      background: rgba(185, 193, 207, 0.12);
-      border-color: var(--line-strong);
+    tr.load-more-row td {
+      text-align: center;
+      color: var(--text);
+      border-bottom: none;
     }
 
     @media (max-width: 768px) {
@@ -549,22 +532,13 @@
         text-align: center;
         line-height: 1.1;
       }
-
-      .load-more-wrap {
-        padding: 0.6rem;
-      }
-
-      .load-more-btn {
-        font-size: 0.78rem;
-        padding: 0.45rem 1rem;
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>EFBˣ LIDO Airport Coverage</h1>
-    <p class="subtitle">Check if an airport is included in the EFBˣ free trial or larger LIDO RouteManual library.</p>
+    <p class="subtitle">All free trial airports are available with the LIDO subscription.</p>
 
     <div class="controls">
       <input id="search" type="text" placeholder="Search" />
@@ -636,9 +610,6 @@
           <tbody id="results"></tbody>
         </table>
       </div>
-      <div id="loadMoreWrap" class="load-more-wrap">
-        <button id="loadMoreBtn" class="load-more-btn" type="button">Load More</button>
-      </div>
     </div>
   </div>
 
@@ -647,8 +618,8 @@
     let selectedRegion = "";
     let selectedCountry = "";
     let trialOnly = false;
-    let sortKey = "icao";
-    let sortDir = "asc";
+    let sortKey = "popularity";
+let sortDir = "desc";
 
     const PAGE_SIZE = 200;
     let visibleLimit = PAGE_SIZE;
@@ -664,8 +635,6 @@
     const tableScroll = document.querySelector(".table-scroll");
     const table = document.querySelector(".table-scroll table");
     const sortableHeaders = document.querySelectorAll("th[data-sort]");
-    const loadMoreWrap = document.getElementById("loadMoreWrap");
-    const loadMoreBtn = document.getElementById("loadMoreBtn");
 
     const regionDropdown = document.getElementById("regionDropdown");
     const countryDropdown = document.getElementById("countryDropdown");
@@ -805,21 +774,71 @@
         .replace(/[ðđþøæœßłı]/g, ch => LATIN_FOLD_MAP[ch]);
     }
 
+    function getMatchScore(a, query) {
+      if (!query) return 0;
+
+      const icao = normalizeText(a.icao);
+      const iata = normalizeText(a.iata);
+      if (icao === query || iata === query) return 6;
+
+      const city = normalizeText(a.city);
+      if (city === query) return 5;
+
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const wordRegex = new RegExp(`\\b${escaped}\\b`);
+      const name = normalizeText(a.name);
+      if (wordRegex.test(city) || wordRegex.test(name)) return 4;
+
+      const prefixRegex = new RegExp(`\\b${escaped}`);
+      if (prefixRegex.test(city) || prefixRegex.test(name)) return 3;
+
+      const country = normalizeText(a.country);
+      const keywords = normalizeText(a.keywords || "");
+      if (wordRegex.test(country) || wordRegex.test(keywords)) return 2;
+
+      return 1;
+    }
+
     function compareAirports(a, b) {
-      const valA = (a[sortKey] || "").toString();
-      const valB = (b[sortKey] || "").toString();
+      if (sortKey === "popularity") {
+        const query = normalizeText(searchInput.value.trim());
+        if (query) {
+          const scoreDiff = getMatchScore(b, query) - getMatchScore(a, query);
+          if (scoreDiff !== 0) return scoreDiff;
+        }
+        const popDiff = (b.popularity || 0) - (a.popularity || 0);
+        if (popDiff !== 0) return popDiff;
+        return a.icao.localeCompare(b.icao);
+      }
+
+      const valA = String(a[sortKey] || "");
+      const valB = String(b[sortKey] || "");
       const cmp = valA.localeCompare(valB, undefined, { sensitivity: "base" });
-      return sortDir === "asc" ? cmp : -cmp;
+      if (cmp !== 0) {
+        return sortDir === "asc" ? cmp : -cmp;
+      }
+      return (b.popularity || 0) - (a.popularity || 0);
     }
 
     function updateSortHeaders() {
       sortableHeaders.forEach(th => {
-        if (th.dataset.sort === sortKey) {
-          th.dataset.dir = sortDir;
-        } else {
-          delete th.dataset.dir;
-        }
-      });
+   th.addEventListener("click", () => {
+     const key = th.dataset.sort;
+     if (sortKey === key) {
+       if (sortDir === "asc") {
+         sortDir = "desc";
+       } else {
+         sortKey = "popularity";
+         sortDir = "desc";
+       }
+     } else {
+       sortKey = key;
+       sortDir = "asc";
+     }
+     updateSortHeaders();
+     render();
+   });
+ });
     }
 
     allDropdowns.forEach(dd => {
@@ -928,12 +947,13 @@
           const matchesRegion = !selectedRegion || a.region === selectedRegion;
           const matchesCountry = !selectedCountry || a.country === selectedCountry;
           const matchesQuery =
-            !query ||
-            normalizeText(a.icao).includes(query) ||
-            normalizeText(a.iata).includes(query) ||
-            normalizeText(a.name).includes(query) ||
-            normalizeText(a.city).includes(query) ||
-            normalizeText(a.country).includes(query);
+         !query ||
+         normalizeText(a.icao).includes(query) ||
+         normalizeText(a.iata).includes(query) ||
+         normalizeText(a.name).includes(query) ||
+         normalizeText(a.city).includes(query) ||
+         normalizeText(a.country).includes(query) ||
+         normalizeText(a.keywords || "").includes(query);
 
           return matchesTrial && matchesRegion && matchesCountry && matchesQuery;
         });
@@ -942,33 +962,47 @@
       }
 
       if (filtered.length === 0) {
-        table.classList.add("is-empty");
-        statsEl.textContent = `Showing 0 of ${airports.length} airports`;
-        loadMoreWrap.style.display = "none";
-        resultsBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="empty">
-              <strong>No matching airports found in the LIDO RouteManual library.</strong>
-              For smaller or regional airfields not covered by LIDO, you may be able to download official national AIP charts and open them inside EFBˣ's built-in PDF viewer if they are available.
-            </td>
-          </tr>
-        `;
-        return;
-      }
+     table.classList.add("is-empty");
+     const trialTotal = airports.filter(a => a.trial).length;
+     statsEl.textContent = trialOnly
+       ? `Showing 0 of ${trialTotal} free trial airports`
+       : `Showing 0 of ${airports.length} airports`;
+     resultsBody.innerHTML = trialOnly
+       ? `
+         <tr>
+           <td colspan="6" class="empty">
+             <strong>No matching airports available in the EFBˣ free trial.</strong>
+             Turn off the "Free Trial Only" filter to check if this airport is included in the full LIDO RouteManual library.
+           </td>
+         </tr>
+       `
+       : `
+         <tr>
+           <td colspan="6" class="empty">
+             <strong>No matching airports found in the LIDO RouteManual library.</strong>
+             For smaller airfields not covered by LIDO, you can download official AIP charts and open them inside the EFBˣ PDF viewer if they are available.
+           </td>
+         </tr>
+       `;
+     return;
+   }
 
       table.classList.remove("is-empty");
 
       const visible = filtered.slice(0, visibleLimit);
-      if (!hasActiveFilters()) {
-        statsEl.textContent =
-          visible.length === filtered.length
-            ? `Showing all ${filtered.length} airports`
-            : `Showing ${visible.length} of ${filtered.length} airports`;
-      } else {
-        statsEl.textContent = `Showing ${visible.length} of ${filtered.length} matching airports`;
-      }
+      if (trialOnly) {
+     statsEl.textContent = `Showing ${visible.length} of ${filtered.length} free trial airports`;
+   } else if (!hasActiveFilters()) {
+     statsEl.textContent =
+       visible.length === filtered.length
+         ? `Showing all ${filtered.length} airports`
+         : `Showing ${visible.length} of ${filtered.length} airports`;
+   } else {
+     statsEl.textContent = `Showing ${visible.length} of ${filtered.length} matching airports`;
+   }
 
-      resultsBody.innerHTML = visible
+      const remaining = filtered.length - visible.length;
+      const rowsHtml = visible
         .map(a => `
           <tr>
             <td class="icao">${a.icao}</td>
@@ -985,13 +1019,11 @@
         `)
         .join("");
 
-      const remaining = filtered.length - visible.length;
-      if (remaining > 0) {
-        loadMoreBtn.textContent = `Load More (${remaining} remaining)`;
-        loadMoreWrap.style.display = "block";
-      } else {
-        loadMoreWrap.style.display = "none";
-      }
+      const loadMoreRow = remaining > 0
+        ? `<tr class="load-more-row"><td colspan="6">Load More (${remaining} remaining)</td></tr>`
+        : "";
+
+      resultsBody.innerHTML = rowsHtml + loadMoreRow;
     }
 
     function hasActiveFilters() {
@@ -1004,15 +1036,18 @@
     }
 
     function resetAllFilters() {
-      searchInput.value = "";
-      selectedRegion = "";
-      selectedCountry = "";
-      trialOnly = false;
-      trialToggle.setAttribute("aria-pressed", "false");
-      populateRegions();
-      populateCountries();
-      resetAndRender();
-    }
+   searchInput.value = "";
+   selectedRegion = "";
+   selectedCountry = "";
+   trialOnly = false;
+   sortKey = "popularity";
+   sortDir = "desc";
+   trialToggle.setAttribute("aria-pressed", "false");
+   updateSortHeaders();
+   populateRegions();
+   populateCountries();
+   resetAndRender();
+ }
 
     function resetAndRender() {
       visibleLimit = PAGE_SIZE;
@@ -1039,9 +1074,11 @@
       resetAndRender();
     });
 
-    loadMoreBtn.addEventListener("click", () => {
-      visibleLimit += PAGE_SIZE;
-      render();
+    resultsBody.addEventListener("click", e => {
+      if (e.target.closest(".load-more-row")) {
+        visibleLimit += PAGE_SIZE;
+        render();
+      }
     });
 
     searchInput.addEventListener("input", resetAndRender);
